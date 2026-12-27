@@ -22,7 +22,7 @@ export OPENBLAS_NUM_THREADS := 1
 export OMP_NUM_THREADS := 1
 
 test:
-	pytest -n auto -p no:pysayme --cov-fail-under=85
+	pytest -n auto --dist=worksteal -p no:pysayme --cov-fail-under=85
 
 update-litex:
 	@for r in $(LITEX_REPOS); do \
