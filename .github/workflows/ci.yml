@@ -46,7 +46,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt -r requirements-gateware.txt -e .
-      - run: pytest -n auto -p no:pysayme --cov-fail-under=85
+      - run: pytest -n auto --dist=worksteal -p no:pysayme --cov-fail-under=85
         env:
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
