@@ -14,6 +14,7 @@ lint:
 	black --check .
 	# --ignore on the command line would replace the pyproject list, not add to it.
 	pylint --recursive=y .
+	pysayme check --behaviour
 
 # numpy/OpenBLAS spawns a thread pool per xdist worker; on a many-core host that
 # exhausts pthread limits and crashes workers.
@@ -21,7 +22,7 @@ export OPENBLAS_NUM_THREADS := 1
 export OMP_NUM_THREADS := 1
 
 test:
-	pytest -n auto --cov-fail-under=85
+	pytest -n auto -p no:pysayme --cov-fail-under=85
 
 update-litex:
 	@for r in $(LITEX_REPOS); do \

@@ -30,6 +30,12 @@ jobs:
       - run: pip install -r requirements.txt -r requirements-gateware.txt -e .
       - run: black --check .
       - run: pylint --recursive=y .
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pysayme
+          key: pysayme-${{ runner.os }}-${{ hashFiles('pyproject.toml', 'requirements*.txt') }}
+          restore-keys: pysayme-${{ runner.os }}-
+      - run: pysayme check --behaviour
 
   test:
     runs-on: ubuntu-latest
@@ -40,7 +46,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt -r requirements-gateware.txt -e .
-      - run: pytest -n auto --cov-fail-under=85
+      - run: pytest -n auto -p no:pysayme --cov-fail-under=85
         env:
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
