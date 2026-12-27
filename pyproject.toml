@@ -36,3 +36,10 @@ filterwarnings = [
     # migen's simulator inverts bools with ~; upstream, and one warning per simulated cycle.
     "ignore:Bitwise inversion .~. on bool is deprecated:DeprecationWarning:migen.sim.core",
 ]
+
+[tool.pysayme]
+roots = ["reefervole", "tests", "tools"]
+strict-roots = true
+strict-reasons = true
+vectorize = true
+requirements = ["requirements.txt", "requirements-gateware.txt"]
